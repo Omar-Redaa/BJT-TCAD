@@ -1,0 +1,41 @@
+go victorydevice
+
+# Team base depth 0.40 um and emitter depth 0.20 um
+mesh space.mult=1.0
+x.mesh loc=0.0 spac=0.05
+x.mesh loc=0.5 spac=0.05
+x.mesh loc=1.2 spac=0.025
+x.mesh loc=1.5 spac=0.01
+x.mesh loc=2.0 spac=0.05
+x.mesh loc=2.8 spac=0.05
+x.mesh loc=4.0 spac=0.05
+
+y.mesh loc=0.0 spac=0.01
+y.mesh loc=0.1 spac=0.01
+y.mesh loc=0.2 spac=0.002
+y.mesh loc=0.3 spac=0.005
+y.mesh loc=0.4 spac=0.002
+y.mesh loc=0.6 spac=0.01
+y.mesh loc=1.0 spac=0.05
+y.mesh loc=1.5 spac=0.1
+y.mesh loc=2.0 spac=0.1
+y.mesh loc=2.5 spac=0.01
+y.mesh loc=3.0 spac=0.01
+
+region num=1 silicon
+elec num=1 name=emitter left length=1.2
+elec num=2 name=base right length=1.2
+elec num=3 name=collector substrate
+
+doping uniform conc=1e16 n.type
+doping uniform conc=1e17 p.type y.top=0 y.bottom=0.4
+doping uniform conc=1e19 n.type y.top=0 y.bottom=0.2 x.left=0 x.right=1.5
+# A4 comparison without the buried layer
+
+models bipolar print
+method newton autonr trap
+output con.band val.band band.param
+solve init
+save outf=npn_no_buried.str
+victoryvisual npn_no_buried.str
+quit
