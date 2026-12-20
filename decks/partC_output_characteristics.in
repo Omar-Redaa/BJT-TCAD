@@ -1,4 +1,4 @@
-# =====================================================================
+=====================================================================
 #  THIS DECK IS USED IN PART B, NOT PART C.
 #  The "partC" in the filename is a leftover - ignore it.  It covers
 #  Part B deliverables 5 and 6.  (The Part C deck is the other one,
@@ -70,5 +70,9 @@ solve vcollector=0.0 vstep=0.25 vfinal=5.0 name=collector
 log off
 
 victoryvisual out1.log -overlay out2.log out3.log out4.log
+
+extract init infile="out1.log"
+extract name="ic1_2V" y.val from curve(v."collector", i."collector") where x.val=2.0
+extract name="ic1_3V" y.val from curve(v."collector", i."collector") where x.val=3.0
 
 quit
